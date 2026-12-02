@@ -2,6 +2,11 @@
 
 Notable updates to **Crashtest Games**, based on the repository's commit history.
 
+## 2026-12-02 — Version 26.2.1
+- Refined the site styling and moved the theme toggle into the header.
+- Added a slide-out navigation menu with a dimmed backdrop.
+- Updated the game player with a refresh control and animated game artwork on the loading screen.
+
 ## 2026-11-17 — Apps
 - Removed Jitsi Meet from the Apps section.
 
