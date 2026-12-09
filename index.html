@@ -70,6 +70,190 @@
                 box-shadow: 0 1px 0 rgb(15 23 42 / 8%);
             }
 
+            .new-year-decorations {
+                position: fixed;
+                z-index: 21;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+            }
+
+            .new-year-decorations[hidden] {
+                display: none;
+            }
+
+            .new-year-decorations img {
+                position: absolute;
+                display: block;
+                object-fit: contain;
+            }
+
+            .new-year-lights {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: clamp(44px, 8vw, 90px);
+                background-image: url("https://static.vecteezy.com/system/resources/thumbnails/070/182/761/small/string-of-warm-white-light-bulbs-perfect-for-party-decorations-celebrations-and-creating-a-festive-atmosphere-isolated-on-transparent-background-free-png.png");
+                background-repeat: repeat-x;
+                background-position: top left;
+                background-size: auto 100%;
+            }
+
+            .new-year-sparklers {
+                bottom: 0;
+                left: 0;
+                width: min(22vw, 180px);
+                max-height: 34vh;
+                transform: rotate(-15deg);
+            }
+
+            .new-year-fireworks {
+                right: 0;
+                bottom: 4vh;
+                width: min(20vw, 190px);
+                max-height: 32vh;
+            }
+
+            .new-year-mode .site-menu-panel::before {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                width: 48px;
+                height: 48px;
+                content: "";
+                background: url("Assets/Hat.png") center / contain no-repeat;
+                pointer-events: none;
+                transform: rotate(12deg);
+            }
+
+            .new-year-mode .site-menu-category h2::after {
+                display: inline-block;
+                width: 20px;
+                height: 20px;
+                margin-left: 6px;
+                content: "";
+                vertical-align: middle;
+                background: url("Assets/Hat.png") center / contain no-repeat;
+            }
+
+            .new-year-mode .theme-toggle::after,
+            .new-year-mode .menu-toggle::after,
+            .new-year-mode .game-player-close::after,
+            .new-year-mode .game-player-refresh::after {
+                position: absolute;
+                top: -13px;
+                right: -9px;
+                width: 26px;
+                height: 26px;
+                content: "";
+                background: url("Assets/Hat.png") center / contain no-repeat;
+                pointer-events: none;
+                transform: rotate(12deg);
+            }
+
+            .new-year-mode .game-player-header {
+                position: relative;
+                padding-top: 14px;
+            }
+
+            .new-year-mode .game-player-header::before {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 84px;
+                content: "";
+                background-image: url("https://static.vecteezy.com/system/resources/thumbnails/070/182/761/small/string-of-warm-white-light-bulbs-perfect-for-party-decorations-celebrations-and-creating-a-festive-atmosphere-isolated-on-transparent-background-free-png.png");
+                background-repeat: repeat-x;
+                background-position: top left;
+                background-size: auto 84px;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .new-year-mode .game-player-header::after {
+                position: absolute;
+                inset: 0;
+                content: "";
+                background-image: url("Assets/Hat.png");
+                background-repeat: repeat-x;
+                background-size: 44px 44px;
+                background-position: center bottom;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .new-year-mode .game-player-header > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            .new-year-mode .game-player-close,
+            .new-year-mode .game-player-refresh {
+                position: relative;
+            }
+
+            .new-year-mode #popular-games-grid .game-card:nth-child(3n + 1) .game-rating.has-community-rating::before,
+            .new-year-mode #all-games-grid .game-card:nth-child(3n + 1) .game-rating.has-community-rating::before {
+                display: inline-block;
+                width: 88px;
+                height: 88px;
+                margin-right: 4px;
+                content: "";
+                vertical-align: middle;
+                background: url("https://png.pngtree.com/png-clipart/20240115/ourmid/pngtree-firework-sparkler-image-png-image_11437771.png") center / contain no-repeat;
+            }
+
+            .new-year-mode .game-art {
+                position: relative;
+            }
+
+            .new-year-mode #popular-games-grid .game-card .game-art::before,
+            .new-year-mode #all-games-grid .game-card .game-art::before {
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                z-index: 2;
+                width: 48px;
+                height: 48px;
+                content: "";
+                background: url("Assets/Hat.png") center / contain no-repeat;
+                pointer-events: none;
+            }
+
+            .new-year-mode .game-player-loading-panel::after {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                width: 46px;
+                height: 46px;
+                content: "";
+                background: url("https://png.pngtree.com/png-clipart/20240115/ourmid/pngtree-firework-sparkler-image-png-image_11437771.png") center / contain no-repeat;
+                pointer-events: none;
+            }
+
+            .new-year-mode .brand-mark {
+                position: relative;
+                overflow: visible;
+            }
+
+            .new-year-hat {
+                display: none !important;
+            }
+
+            .new-year-mode .new-year-hat {
+                position: absolute;
+                z-index: 2;
+                top: -30px;
+                right: -24px;
+                display: block !important;
+                width: 58px !important;
+                height: 58px !important;
+                object-fit: contain;
+                transform: rotate(12deg);
+            }
+
             .menu-toggle {
                 position: relative;
                 z-index: 3;
@@ -978,6 +1162,12 @@
                 font-size: 0.9rem;
             }
 
+            .game-search-hint {
+                margin: 4px 0 0;
+                color: var(--muted-color);
+                font-size: 0.78rem;
+            }
+
             .game-empty-state {
                 margin: 0 0 18px;
                 padding: 18px;
@@ -1839,9 +2029,15 @@
         </style>
     </head>
     <body>
+        <div class="new-year-decorations" id="new-year-decorations" aria-hidden="true" hidden>
+            <div class="new-year-lights"></div>
+            <img class="new-year-sparklers" src="https://png.pngtree.com/png-clipart/20240115/ourmid/pngtree-firework-sparkler-image-png-image_11437771.png" alt="">
+            <img class="new-year-fireworks" src="https://static.vecteezy.com/system/resources/thumbnails/056/768/200/small/golden-sparkler-burst-on-transparent-background-png.png" alt="">
+        </div>
         <header>
             <div class="brand-mark">
                 <img src="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Crashtest.jpg" alt="">
+                <img class="new-year-hat" src="Assets/Hat.png" alt="">
             </div>
             <div class="brand-copy">
                 <h1>Crashtest Games</h1>
@@ -1937,6 +2133,7 @@
                     <div class="all-games-content">
                         <label for="game-search">Search games</label><br>
                         <input class="game-search" id="game-search" type="search" placeholder="Type a game name..." autocomplete="off">
+                        <p class="game-search-hint">Tip: type new year for a seasonal surprise.</p>
                         <p><label for="game-sort">Sort games</label></p>
                         <select class="game-sort" id="game-sort">
                             <option value="recommended">Recommended</option>
@@ -3569,9 +3766,38 @@
             });
             const allGameCards = [...allGamesGrid.querySelectorAll(".game-card")];
             const popularGamesGrid = document.querySelector("#popular-games-grid");
-            games.filter((game) => game.popular).sort((first, second) => first.popular - second.popular).forEach((game) => {
-                popularGamesGrid.append(renderGameCard(game));
-            });
+            const popularGamesLimit = Math.min(10, games.length);
+            const popularGameCards = new Map();
+            const getPopularGameCard = (game) => {
+                if (!popularGameCards.has(game.href)) {
+                    popularGameCards.set(game.href, renderGameCard(game));
+                }
+                return popularGameCards.get(game.href);
+            };
+            const sortPopularGamesByRating = () => {
+                const sortedGames = [...games].sort((first, second) => {
+                    const firstRating = gameRatingSummaries.get(first.href);
+                    const secondRating = gameRatingSummaries.get(second.href);
+                    const firstIsRated = firstRating?.rating_count > 0;
+                    const secondIsRated = secondRating?.rating_count > 0;
+                    const firstCuratedOrder = first.popular ?? Number.POSITIVE_INFINITY;
+                    const secondCuratedOrder = second.popular ?? Number.POSITIVE_INFINITY;
+                    if (firstIsRated !== secondIsRated) return firstIsRated ? -1 : 1;
+                    if (firstIsRated && secondIsRated) {
+                        return secondRating.average_rating - firstRating.average_rating
+                            || secondRating.rating_count - firstRating.rating_count
+                            || firstCuratedOrder - secondCuratedOrder
+                            || first.name.localeCompare(second.name);
+                    }
+                    return firstCuratedOrder - secondCuratedOrder
+                        || first.name.localeCompare(second.name);
+                });
+                const fragment = document.createDocumentFragment();
+                const selectedGames = sortedGames.slice(0, popularGamesLimit);
+                selectedGames.forEach((game) => fragment.append(getPopularGameCard(game)));
+                popularGamesGrid.replaceChildren(fragment);
+                selectedGames.forEach((game) => renderGameRating(game.href));
+            };
             const gameRatingsStatus = document.querySelector("#game-ratings-status");
             const supabaseProjectUrl = "https://rqbiiifqmaewzlcrjrbc.supabase.co";
             const supabasePublishableKey = "sb_publishable_kiG61adP4HB1BZDkBW5F0A_4QpHLjrk";
@@ -3584,6 +3810,7 @@
                 const userRating = userGameRatings.get(gameHref) || 0;
                 document.querySelectorAll(".game-rating").forEach((display) => {
                     if (display.dataset.gameHref !== gameHref) return;
+                    display.classList.toggle("has-community-rating", Boolean(summary?.rating_count > 0));
                     if (!summary || summary.rating_count === 0) {
                         display.textContent = "No community ratings yet";
                     } else {
@@ -3607,6 +3834,27 @@
 
             const renderAllGameRatings = () => {
                 games.forEach((game) => renderGameRating(game.href));
+            };
+
+            sortPopularGamesByRating();
+
+            const refreshCommunityGameRatings = async () => {
+                const { data: summaries, error } = await supabaseClient
+                    .from("game_rating_summary")
+                    .select("game_id, average_rating, rating_count");
+                if (error) {
+                    throw new Error(`Could not refresh community ratings: ${error.message}`);
+                }
+
+                gameRatingSummaries.clear();
+                summaries.forEach((summary) => {
+                    gameRatingSummaries.set(summary.game_id, {
+                        average_rating: Number(summary.average_rating),
+                        rating_count: Number(summary.rating_count)
+                    });
+                });
+                renderAllGameRatings();
+                sortPopularGamesByRating();
             };
 
             const initializeGameRatings = async () => {
@@ -3633,20 +3881,6 @@
                 }
                 supabaseRatingUserId = ratingUser.id;
 
-                const { data: summaries, error: summaryError } = await supabaseClient
-                    .from("game_rating_summary")
-                    .select("game_id, average_rating, rating_count");
-                if (summaryError) {
-                    throw new Error(`Could not load community ratings: ${summaryError.message}`);
-                }
-                gameRatingSummaries.clear();
-                summaries.forEach((summary) => {
-                    gameRatingSummaries.set(summary.game_id, {
-                        average_rating: Number(summary.average_rating),
-                        rating_count: Number(summary.rating_count)
-                    });
-                });
-
                 const { data: ownRatings, error: ownRatingsError } = await supabaseClient
                     .from("game_ratings")
                     .select("game_id, rating")
@@ -3657,6 +3891,7 @@
                 userGameRatings.clear();
                 ownRatings.forEach((rating) => userGameRatings.set(rating.game_id, rating.rating));
 
+                await refreshCommunityGameRatings();
                 ratingsReady = true;
                 gameRatingsStatus.textContent = "Community ratings are ready. Your guest ratings are saved in this browser.";
                 renderAllGameRatings();
@@ -3689,24 +3924,14 @@
                     }
 
                     userGameRatings.set(gameHref, rating);
-                    const { data: summary, error: refreshError } = await supabaseClient
-                        .from("game_rating_summary")
-                        .select("game_id, average_rating, rating_count")
-                        .eq("game_id", gameHref)
-                        .maybeSingle();
-                    if (refreshError) {
-                        console.error("The rating was saved, but its community summary could not be refreshed.", refreshError);
-                        gameRatingsStatus.textContent = "Your rating was saved, but the community total could not refresh. Reload to try again.";
-                    } else {
-                        if (summary) {
-                            gameRatingSummaries.set(gameHref, {
-                                average_rating: Number(summary.average_rating),
-                                rating_count: Number(summary.rating_count)
-                            });
-                        }
+                    try {
+                        await refreshCommunityGameRatings();
                         gameRatingsStatus.textContent = `Thanks for rating ${game.name}!`;
+                    } catch (refreshError) {
+                        console.error("The rating was saved, but community ratings could not be refreshed.", refreshError);
+                        gameRatingsStatus.textContent = "Your rating was saved, but the community total could not refresh. Reload to try again.";
+                        renderGameRating(gameHref);
                     }
-                    renderGameRating(gameHref);
                 } catch (error) {
                     console.error(`Could not save your rating for ${game.name}.`, error);
                     gameRatingsStatus.textContent = `Could not save your rating. ${error.message}`;
@@ -3720,10 +3945,31 @@
                 gameRatingsStatus.textContent = `Ratings are unavailable: ${error.message} Check that the schema was run and anonymous sign-ins are enabled.`;
             });
 
+            let communityRatingsRefreshFailed = false;
+            const refreshCommunityRatingsWhenVisible = async () => {
+                if (!ratingsReady || document.visibilityState !== "visible") return;
+                try {
+                    await refreshCommunityGameRatings();
+                    if (communityRatingsRefreshFailed) {
+                        gameRatingsStatus.textContent = "Community ratings are back up to date.";
+                        communityRatingsRefreshFailed = false;
+                    }
+                } catch (error) {
+                    console.error("Could not refresh community game ratings.", error);
+                    gameRatingsStatus.textContent = `Community ratings could not refresh. Showing the last loaded data. ${error.message}`;
+                    communityRatingsRefreshFailed = true;
+                }
+            };
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") refreshCommunityRatingsWhenVisible();
+            });
+            window.setInterval(refreshCommunityRatingsWhenVisible, 60_000);
+
             const gameSearch = document.querySelector("#game-search");
             const gameSort = document.querySelector("#game-sort");
             const gameSearchStatus = document.querySelector("#game-search-status");
             const gameEmptyState = document.querySelector("#game-empty-state");
+            const newYearDecorations = document.querySelector("#new-year-decorations");
             const recentGamesStorageKey = "unblockedgames-recent-games-v1";
             const recentGamesList = document.querySelector("#recent-games-list");
             const recentGamesEmpty = document.querySelector("#recent-games-empty");
@@ -4308,6 +4554,24 @@
 
             const updateGameResults = () => {
                 const query = gameSearch.value.trim().toLocaleLowerCase();
+                if (query === "new year") {
+                    document.body.classList.add("new-year-mode");
+                    newYearDecorations.hidden = false;
+                    allGameCards.forEach((gameCard) => { gameCard.hidden = true; });
+                    gameSearchStatus.textContent = "New Year's decorations enabled! Type 'new year off' to turn them off.";
+                    gameEmptyState.hidden = true;
+                    return;
+                }
+
+                if (query === "new year off") {
+                    document.body.classList.remove("new-year-mode");
+                    newYearDecorations.hidden = true;
+                    allGameCards.forEach((gameCard) => { gameCard.hidden = true; });
+                    gameSearchStatus.textContent = "New Year's decorations are off.";
+                    gameEmptyState.hidden = true;
+                    return;
+                }
+
                 let visibleCount = 0;
 
                 allGameCards.forEach((gameCard) => {
