@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -31,6 +32,30 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Wait for Pages artifact visibility
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifactName = "github-pages";
+            for (let attempt = 0; attempt < 15; attempt += 1) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+              });
+              const artifact = data.artifacts.find(
+                (item) => item.name === artifactName && !item.expired,
+              );
+              if (artifact) {
+                core.info(`Artifact ${artifactName} is visible.`);
+                return;
+              }
+              if (attempt < 14) {
+                core.info(`Artifact ${artifactName} is not visible yet; retrying.`);
+                await new Promise((resolve) => setTimeout(resolve, 2000));
+              }
+            }
+            core.setFailed(`Artifact ${artifactName} did not become visible.`);
       - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4
