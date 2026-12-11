@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Crashtest Games demo release 26.2.1 DEMO, featuring eight selected games.">
+        <title>Crashtest Games — 26.2.1 DEMO</title>
+        <link rel="icon" type="image/jpeg" href="Assets/Crashtest.jpg">
+        <style>
+            :root {
+                color-scheme: light;
+                font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                color: #202124;
+                background: #f4f3ef;
+                --page-background: #f4f3ef;
+                --page-text: #202124;
+                --surface: #ffffff;
+                --border: #dfe0dc;
+                --heading: #17181a;
+                --muted: #686b70;
+                --accent: #e05a40;
+                --focus: #c84a32;
+                --header: #1a1b1f;
+            }
+
+            :root[data-theme="dark"] {
+                color-scheme: dark;
+                color: #f3f4f6;
+                background: #17191c;
+                --page-background: #17191c;
+                --page-text: #f3f4f6;
+                --surface: #22252a;
+                --border: #3b4047;
+                --heading: #f5f5f3;
+                --muted: #b7bdc5;
+                --accent: #f07a61;
+                --focus: #f07a61;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                min-width: 320px;
+                min-height: 100vh;
+                margin: 0;
+                color: var(--page-text);
+                background: var(--page-background);
+            }
+
+            .site-header {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                min-height: 72px;
+                padding: 10px clamp(20px, 5vw, 64px);
+                color: #ffffff;
+                background: var(--header);
+                border-bottom: 1px solid rgb(255 255 255 / 8%);
+            }
+
+            .brand-mark {
+                display: grid;
+                width: 50px;
+                height: 50px;
+                flex: 0 0 50px;
+                place-items: center;
+                overflow: hidden;
+                background: #ffffff;
+                border: 1px solid rgb(255 255 255 / 30%);
+                border-radius: 6px;
+            }
+
+            .brand-mark img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .theme-toggle {
+                display: grid;
+                width: 44px;
+                height: 44px;
+                flex: 0 0 44px;
+                place-items: center;
+                margin-left: auto;
+                padding: 0;
+                color: #ffffff;
+                font: inherit;
+                background: transparent;
+                border: 1px solid rgb(255 255 255 / 18%);
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 150ms ease, border-color 150ms ease;
+            }
+
+            .theme-toggle:hover {
+                background: rgb(255 255 255 / 10%);
+                border-color: rgb(255 255 255 / 35%);
+            }
+
+            .theme-toggle:focus-visible {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            .theme-toggle span {
+                font-size: 1.3rem;
+                line-height: 1;
+            }
+
+            .brand-copy h1 {
+                margin: 0;
+                font-size: clamp(1.25rem, 3vw, 1.75rem);
+                font-weight: 800;
+                letter-spacing: -0.03em;
+            }
+
+            .brand-former-name {
+                display: block;
+                margin-top: 2px;
+                color: #b8bac0;
+                font-size: 0.72rem;
+                letter-spacing: 0.03em;
+                opacity: 0.82;
+            }
+
+            .brand-copy p {
+                margin: 4px 0 0;
+                color: #b8bac0;
+                font-size: 0.72rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+
+            .version-badge {
+                display: inline-block;
+                margin-top: 6px;
+                padding: 3px 7px;
+                color: #f4a18f;
+                font-size: 0.68rem;
+                font-weight: 750;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                background: rgb(224 90 64 / 10%);
+                border: 1px solid rgb(224 90 64 / 30%);
+                border-radius: 5px;
+            }
+
+            .page {
+                width: min(1200px, 100%);
+                margin: 0 auto;
+                padding: 32px clamp(20px, 5vw, 64px) 48px;
+            }
+
+            .hero {
+                position: relative;
+                overflow: hidden;
+                margin-bottom: 34px;
+                padding: clamp(22px, 4vw, 36px);
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-top: 3px solid var(--accent);
+                border-radius: 6px;
+                box-shadow: 0 6px 18px rgb(32 33 36 / 5%);
+            }
+
+            .eyebrow {
+                margin: 0 0 10px;
+                color: var(--focus);
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .hero h2 {
+                max-width: 650px;
+                margin: 0;
+                color: var(--heading);
+                font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+                line-height: 1.08;
+                letter-spacing: -0.035em;
+            }
+
+            .intro {
+                max-width: 540px;
+                margin: 14px 0 0;
+                color: var(--muted);
+                line-height: 1.6;
+            }
+
+            .catalog-heading {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 16px;
+                margin: 0 0 22px;
+            }
+
+            .catalog-heading h2 {
+                margin: 0;
+                color: var(--heading);
+                font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+                letter-spacing: -0.025em;
+            }
+
+            .catalog-count {
+                margin: 0;
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+
+            .games-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+                gap: 16px;
+            }
+
+            .game-card {
+                --art-start: #42533d;
+                --art-end: #27392e;
+                overflow: hidden;
+                display: flex;
+                min-width: 0;
+                flex-direction: column;
+                color: var(--page-text);
+                text-decoration: none;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgb(32 33 36 / 5%);
+                transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+            }
+
+            .game-card:hover {
+                transform: translateY(-3px);
+                border-color: var(--accent);
+                box-shadow: 0 10px 24px rgb(32 33 36 / 12%);
+            }
+
+            .game-card:focus-visible {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            .game-art {
+                display: grid;
+                min-height: 140px;
+                overflow: hidden;
+                place-items: center;
+                background: linear-gradient(140deg, var(--art-start), var(--art-end));
+            }
+
+            .game-art img {
+                width: 100%;
+                height: 140px;
+                object-fit: cover;
+                transition: transform 200ms ease;
+            }
+
+            .game-card:hover .game-art img {
+                transform: scale(1.04);
+            }
+
+            .game-copy {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                min-height: 74px;
+                padding: 14px 16px;
+            }
+
+            .game-copy strong {
+                font-size: 1rem;
+                line-height: 1.35;
+            }
+
+            .game-category {
+                display: block;
+                width: fit-content;
+                margin-top: 6px;
+                padding: 3px 8px;
+                color: var(--heading);
+                font-size: 0.72rem;
+                font-weight: 700;
+                background: var(--page-background);
+                border-radius: 5px;
+            }
+
+            .play-label {
+                flex: 0 0 auto;
+                display: inline-flex;
+                min-height: 44px;
+                align-items: center;
+                color: var(--heading);
+                font-size: 0.85rem;
+                font-weight: 700;
+            }
+
+            .game-player-dialog {
+                display: none;
+                width: min(1200px, calc(100vw - 32px));
+                height: min(820px, calc(100dvh - 48px));
+                max-width: none;
+                max-height: none;
+                flex-direction: column;
+                overflow: hidden;
+                padding: 0;
+                color: var(--page-text);
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                box-shadow: 0 24px 80px rgb(0 0 0 / 32%);
+            }
+
+            .game-player-dialog[open] {
+                display: flex;
+            }
+
+            .game-player-dialog::backdrop {
+                background: rgb(9 17 14 / 68%);
+                backdrop-filter: blur(2px);
+            }
+
+            .game-player-header,
+            .game-player-header-actions,
+            .game-player-actions {
+                display: flex;
+                align-items: center;
+            }
+
+            .game-player-header {
+                justify-content: space-between;
+                gap: 16px;
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .game-player-header h2 {
+                margin: 0;
+                color: var(--heading);
+                font-size: 1.2rem;
+            }
+
+            .game-player-header-actions {
+                gap: 8px;
+            }
+
+            .game-player-close,
+            .game-player-reload,
+            .game-player-fullscreen {
+                min-height: 40px;
+                padding: 8px 12px;
+                color: var(--page-text);
+                font: inherit;
+                font-weight: 700;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            .game-player-fullscreen {
+                color: #ffffff;
+                background: var(--header);
+                border-color: var(--header);
+            }
+
+            .game-player-close:focus-visible,
+            .game-player-reload:focus-visible,
+            .game-player-fullscreen:focus-visible {
+                outline: 3px solid var(--focus);
+                outline-offset: 3px;
+            }
+
+            .game-player-stage {
+                position: relative;
+                width: 100%;
+                min-width: 0;
+                min-height: 0;
+                flex: 1;
+                overflow: hidden;
+                background: #000000;
+            }
+
+            .game-player-frame {
+                position: absolute;
+                top: 0;
+                left: 0;
+                display: block;
+                width: 1280px;
+                height: 720px;
+                transform-origin: top left;
+                border: 0;
+            }
+
+            .game-player-loading {
+                position: absolute;
+                z-index: 1;
+                inset: 0;
+                display: grid;
+                place-content: center;
+                padding: 20px;
+                overflow: hidden;
+                color: var(--page-text);
+                background: var(--page-background);
+                opacity: 1;
+                transition: opacity 180ms ease;
+                isolation: isolate;
+            }
+
+            .game-player-loading-visual {
+                position: absolute;
+                z-index: 0;
+                inset: 0;
+                overflow: hidden;
+                isolation: isolate;
+            }
+
+            .game-player-loading-visual[hidden] {
+                display: none;
+            }
+
+            .game-player-loading-art {
+                position: absolute;
+                inset: -10%;
+                width: 120%;
+                height: 120%;
+                object-fit: cover;
+                opacity: 0.52;
+                filter: saturate(0.85) blur(1px);
+                animation: game-player-art-drift 15s ease-in-out infinite alternate;
+            }
+
+            .game-player-loading.is-fading-out {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .game-player-loading::after {
+                position: absolute;
+                z-index: 1;
+                inset: 0;
+                content: "";
+                background: var(--page-background);
+                opacity: 0.45;
+            }
+
+            .game-player-loading-panel {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                justify-items: center;
+                gap: 12px;
+                width: min(440px, calc(100vw - 48px));
+                padding: clamp(24px, 5vw, 36px);
+                text-align: center;
+                color: var(--page-text);
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                box-shadow: 0 12px 36px rgb(0 0 0 / 10%);
+            }
+
+            .game-player-loading-label {
+                display: inline-flex;
+                align-items: center;
+                gap: 9px;
+                color: var(--muted);
+                font-size: 0.72rem;
+                font-weight: 800;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+            }
+
+            .game-player-loading-dot {
+                width: 8px;
+                height: 8px;
+                background: var(--accent);
+                border-radius: 50%;
+                box-shadow: 0 0 12px var(--accent);
+            }
+
+            .game-player-loading[hidden] {
+                display: none;
+            }
+
+            .game-player-mascot {
+                position: relative;
+                display: grid;
+                width: 72px;
+                height: 72px;
+                margin: 2px 0;
+                place-items: center;
+                filter: drop-shadow(0 5px 8px rgb(0 0 0 / 20%));
+                animation: game-player-mascot-bob 1.2s steps(2, end) infinite;
+            }
+
+            .game-player-mascot img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .game-player-mascot-static {
+                display: none;
+                color: var(--heading);
+                font-size: 3.6rem;
+                line-height: 1;
+            }
+
+            .game-player-loading-title {
+                margin: 0;
+                color: var(--heading);
+                font-size: clamp(1.3rem, 3vw, 1.65rem);
+                line-height: 1.2;
+            }
+
+            .game-player-loading-game-name {
+                color: var(--accent);
+            }
+
+            .game-player-loading-copy,
+            .game-player-loading-tip {
+                margin: 0;
+                color: var(--muted);
+                font-size: 0.88rem;
+                line-height: 1.5;
+            }
+
+            .game-player-loading-tip {
+                max-width: 320px;
+                padding-top: 10px;
+                font-size: 0.8rem;
+                border-top: 1px solid var(--border);
+            }
+
+            .game-player-loading-progress {
+                width: min(280px, 100%);
+                height: 6px;
+                margin-top: 4px;
+                overflow: hidden;
+                background: var(--border);
+                border-radius: 999px;
+            }
+
+            .game-player-loading-progress span {
+                display: block;
+                width: 36%;
+                height: 100%;
+                background: var(--accent);
+                border-radius: inherit;
+                animation: game-player-progress 900ms ease-in-out infinite alternate;
+            }
+
+            @keyframes game-player-mascot-bob {
+                50% { transform: translateY(-4px); }
+            }
+
+            @keyframes game-player-art-drift {
+                from { transform: translateX(-8%) scale(1.04); }
+                to { transform: translateX(8%) scale(1.04); }
+            }
+
+            @keyframes game-player-progress {
+                from { transform: translateX(0); }
+                to { transform: translateX(178%); }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .game-player-loading {
+                    transition: none;
+                }
+
+                .game-player-mascot,
+                .game-player-loading-art,
+                .game-player-loading-progress span {
+                    animation: none;
+                }
+            }
+
+            .game-player-status {
+                min-height: 1.4em;
+                margin: 0;
+                padding: 8px 18px;
+                color: var(--muted);
+                font-size: 0.85rem;
+            }
+
+            .game-player-actions {
+                justify-content: flex-end;
+                padding: 0 18px 14px;
+            }
+
+            @media (max-width: 520px) {
+                .game-player-dialog {
+                    width: calc(100vw - 12px);
+                    height: calc(100dvh - 12px);
+                    border-radius: 12px;
+                }
+
+                .game-player-header {
+                    padding: 10px 12px;
+                }
+
+                .game-player-status {
+                    padding-inline: 12px;
+                }
+
+                .game-player-actions {
+                    padding: 0 12px 12px;
+                }
+            }
+
+            footer {
+                margin-top: 34px;
+                color: var(--muted);
+                font-size: 0.82rem;
+                text-align: center;
+            }
+
+            @media (max-width: 480px) {
+                .site-header {
+                    gap: 12px;
+                    padding-block: 14px;
+                }
+
+                .brand-mark {
+                    width: 46px;
+                    height: 46px;
+                    flex-basis: 46px;
+                }
+
+                .page {
+                    padding-top: 28px;
+                }
+
+                .catalog-heading {
+                    align-items: flex-start;
+                    flex-direction: column;
+                    gap: 6px;
+                }
+
+                .games-grid {
+                    gap: 14px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    scroll-behavior: auto !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <span class="brand-mark"><img src="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Crashtest.jpg" alt="Crashtest Games logo"></span>
+            <div class="brand-copy">
+                <h1>Crashtest Games</h1>
+                <span class="brand-former-name">formerly Un-Blocked Games 67</span>
+                <p>Play • Explore • Enjoy</p>
+                <span class="version-badge">26.2.1 DEMO</span>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </header>
+        <main class="page">
+            <header class="hero">
+                <p class="eyebrow">Limited demo</p>
+                <h2>Play a few favorites.</h2>
+                <p class="intro">A small demo collection with a hand-picked set of games. Choose a game below to play.</p>
+            </header>
+
+            <section aria-labelledby="games-heading">
+                <div class="catalog-heading">
+                    <h2 id="games-heading">Games in this demo</h2>
+                    <p class="catalog-count">8 games · Release 26.2.1 DEMO</p>
+                </div>
+                <div class="games-grid">
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clbasketrandom.html" style="--art-start: #f6c66b; --art-end: #ed8754">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_nFgw0OBMVL36vWb1x2QYSFrY3lrJvNMYLOu9a2T_FKLpl-7mfy-1BtBXBDkzIRj4Golq9LSCRbIBDXmgYamvI1xGFmrf_Y92v9_5w7jvUg&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Basket Random</strong><span class="game-category">Sports</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clescaperoad.html" style="--art-start: #a8d4e8; --art-end: #4f83a5">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROkROUl3XGP3F9WMCNYGCNV7ysa_Qdvm8xSIkOk-Ropg&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Escape Road</strong><span class="game-category">Racing</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clbartblast.html" style="--art-start: #f0ca67; --art-end: #cc674b">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1gdaXrurmb0GxiphLHI4rFByoO1jjlVfHTwXJdXKuCg&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Bart Blast</strong><span class="game-category">Arcade</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clrun3.html" style="--art-start: #b4b8f4; --art-end: #555b9e">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgv72pC8RwqFDLIq75hVPkt3OEP3gJTALBkQWvok7wKw&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Run 3</strong><span class="game-category">Arcade</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/cl2048.html" style="--art-start: #f4c27e; --art-end: #e9845d">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyze1bWJkHvH2sgbwrmWbr1Yez1t_QINmEYPKmmlwjsQ&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>2048</strong><span class="game-category">Puzzle</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clcookieclicker.html" style="--art-start: #e8bf83; --art-end: #986347">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvKnvNJT4eT09DesAXpA4Vdxssn5fRulsbU3BkFYo6KA&amp;s" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Cookie Clicker</strong><span class="game-category">Casual</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clFNAF.html" style="--art-start: #f4b878; --art-end: #be593d">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN-doZ4ecD49-K-GpMF-LkaiAfwMiBed2uXXPnpy7V1A&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Five Nights at Freddy's</strong><span class="game-category">Horror</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                    <a class="game-card" href="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Games/clpokemonunbound.html" style="--art-start: #7e9ed1; --art-end: #544080">
+                        <span class="game-art"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiIulyUCVyAW0Mj3BmSGPz8uchF1EZk_vlq8NdgsH0tA&amp;s=10" alt="" loading="lazy"></span>
+                        <span class="game-copy"><span><strong>Pokémon Unbound</strong><span class="game-category">Other</span></span><span class="play-label">Play →</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <footer>Limited demo · Version 26.2.1 DEMO</footer>
+        </main>
+        <dialog class="game-player-dialog" id="game-player-dialog" aria-labelledby="game-player-title">
+            <div class="game-player-header">
+                <h2 id="game-player-title">Game</h2>
+                <div class="game-player-header-actions">
+                    <button class="game-player-reload" id="game-player-reload" type="button" aria-label="Refresh game" title="Refresh game">↻</button>
+                    <button class="game-player-close" id="game-player-close" type="button">Close</button>
+                </div>
+            </div>
+            <div class="game-player-stage" id="game-player-stage">
+                <iframe class="game-player-frame" id="game-player-frame" title="Game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+                <div class="game-player-loading" id="game-player-loading" aria-hidden="true" hidden>
+                    <div class="game-player-loading-visual" id="game-player-loading-visual" hidden>
+                        <img class="game-player-loading-art" id="game-player-loading-art" alt="">
+                    </div>
+                    <div class="game-player-loading-panel">
+                        <span class="game-player-loading-label"><span class="game-player-loading-dot" aria-hidden="true"></span><span id="game-player-loading-label">Preparing your game</span></span>
+                        <span class="game-player-mascot" aria-hidden="true">
+                            <img id="game-player-loading-mascot" src="https://crashtest5812-fun.github.io/Un-BlockedGames67/Assets/Puch.gif" alt="">
+                            <span class="game-player-mascot-static" id="game-player-loading-mascot-static">👾</span>
+                        </span>
+                        <h3 class="game-player-loading-title">Loading <span class="game-player-loading-game-name" id="game-player-loading-name">your game</span></h3>
+                        <p class="game-player-loading-copy" id="game-player-loading-copy">Getting everything ready. Hang tight!</p>
+                        <p class="game-player-loading-tip" id="game-player-loading-tip"></p>
+                        <div class="game-player-loading-progress" aria-hidden="true"><span></span></div>
+                    </div>
+                </div>
+            </div>
+            <p class="game-player-status" id="game-player-status" role="status" aria-live="polite"></p>
+            <div class="game-player-actions">
+                <button class="game-player-fullscreen" id="game-player-fullscreen" type="button">Play Fullscreen</button>
+            </div>
+        </dialog>
+        <script>
+            const themeToggle = document.querySelector("#theme-toggle");
+            const applyTheme = (theme) => {
+                const isDark = theme === "dark";
+                document.documentElement.dataset.theme = isDark ? "dark" : "light";
+                themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+                themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
+                themeToggle.setAttribute("aria-pressed", String(isDark));
+                themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
+            };
+
+            try {
+                const savedTheme = localStorage.getItem("unblockedgames-theme");
+                applyTheme(savedTheme === "dark" ? "dark" : "light");
+            } catch (error) {
+                console.warn("Could not load the saved theme preference.", error);
+                applyTheme("light");
+            }
+
+            themeToggle.addEventListener("click", () => {
+                const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+                applyTheme(nextTheme);
+                try {
+                    localStorage.setItem("unblockedgames-theme", nextTheme);
+                } catch (error) {
+                    console.warn("Could not save the theme preference.", error);
+                }
+            });
+
+            const gamePlayerDialog = document.querySelector("#game-player-dialog");
+            const gamePlayerTitle = document.querySelector("#game-player-title");
+            const gamePlayerStage = document.querySelector("#game-player-stage");
+            const gamePlayerFrame = document.querySelector("#game-player-frame");
+            const gamePlayerLoading = document.querySelector("#game-player-loading");
+            const gamePlayerLoadingVisual = document.querySelector("#game-player-loading-visual");
+            const gamePlayerLoadingArt = document.querySelector("#game-player-loading-art");
+            const gamePlayerLoadingName = document.querySelector("#game-player-loading-name");
+            const gamePlayerLoadingCopy = document.querySelector("#game-player-loading-copy");
+            const gamePlayerLoadingTip = document.querySelector("#game-player-loading-tip");
+            const gamePlayerLoadingMascot = document.querySelector("#game-player-loading-mascot");
+            const gamePlayerLoadingMascotStatic = document.querySelector("#game-player-loading-mascot-static");
+            const gamePlayerStatus = document.querySelector("#game-player-status");
+            const gamePlayerClose = document.querySelector("#game-player-close");
+            const gamePlayerReload = document.querySelector("#game-player-reload");
+            const gamePlayerFullscreen = document.querySelector("#game-player-fullscreen");
+            const assetBase = window.location.protocol === "file:"
+                ? "https://crashtest5812-fun.github.io/Un-BlockedGames67/"
+                : document.baseURI;
+            const getAssetUrl = (path) => new URL(path, assetBase).href;
+            let activeGame = null;
+            let gamePlayerLoadingStartedAt = 0;
+            let gamePlayerLoadingTimeout = null;
+            let gamePlayerLoadingFadeTimeout = null;
+            const gamePlayerLoadingMinimumDurationMs = 450;
+            const gamePlayerLoadingFadeDurationMs = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+            const gamePlayerLoadingTips = {
+                "Basket Random": "Tip: Time your jumps around the unpredictable ragdoll bounces.",
+                "Escape Road": "Tip: Look ahead through traffic and avoid getting boxed in.",
+                "Bart Blast": "Tip: Watch the obstacles ahead and time your shots carefully.",
+                "Run 3": "Tip: Keep moving and rotate the tunnel to find a safe path.",
+                "2048": "Tip: Keep your largest tile in a corner while you combine matching numbers.",
+                "Cookie Clicker": "Tip: Click the cookie to start, then spend cookies on upgrades.",
+                "Five Nights at Freddy's": "Tip: Check the cameras carefully and conserve your power.",
+                "Pokémon Unbound": "Tip: Check the game's instructions and explore at your own pace."
+            };
+
+            const fitGameFrame = () => {
+                const { width, height } = gamePlayerStage.getBoundingClientRect();
+                if (!width || !height) return;
+                const scale = Math.min(1, width / 1280, height / 720);
+                const left = (width - 1280 * scale) / 2;
+                const top = (height - 720 * scale) / 2;
+                gamePlayerFrame.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+            };
+
+            if (typeof ResizeObserver === "function") {
+                new ResizeObserver(fitGameFrame).observe(gamePlayerStage);
+            } else {
+                window.addEventListener("resize", fitGameFrame);
+            }
+
+            const clearGamePlayerLoadingTimers = () => {
+                if (gamePlayerLoadingTimeout !== null) {
+                    window.clearTimeout(gamePlayerLoadingTimeout);
+                    gamePlayerLoadingTimeout = null;
+                }
+                if (gamePlayerLoadingFadeTimeout !== null) {
+                    window.clearTimeout(gamePlayerLoadingFadeTimeout);
+                    gamePlayerLoadingFadeTimeout = null;
+                }
+            };
+
+            const startGamePlayerLoading = (game, showDialog) => {
+                clearGamePlayerLoadingTimers();
+                activeGame = game;
+                gamePlayerLoadingStartedAt = performance.now();
+                gamePlayerTitle.textContent = game.title;
+                gamePlayerFrame.title = game.title;
+                gamePlayerLoadingName.textContent = game.title;
+                gamePlayerLoadingCopy.textContent = "Getting everything ready. Hang tight!";
+                gamePlayerLoadingTip.textContent = game.tip;
+                gamePlayerLoading.classList.remove("is-fading-out");
+                gamePlayerLoading.hidden = false;
+                gamePlayerLoadingVisual.hidden = !game.image;
+                if (game.image) gamePlayerLoadingArt.src = game.image;
+                else gamePlayerLoadingArt.removeAttribute("src");
+                gamePlayerStatus.textContent = `Loading ${game.title}…`;
+                if (showDialog) gamePlayerDialog.showModal();
+                gamePlayerFrame.src = game.href;
+                requestAnimationFrame(fitGameFrame);
+            };
+
+            gamePlayerLoadingArt.addEventListener("error", () => {
+                gamePlayerLoadingVisual.hidden = true;
+            });
+            gamePlayerLoadingMascot.addEventListener("error", () => {
+                gamePlayerLoadingMascot.hidden = true;
+                gamePlayerLoadingMascotStatic.style.display = "block";
+            });
+
+            const openGamePlayer = (gameCard) => {
+                const title = gameCard.querySelector("strong").textContent.trim();
+                const image = gameCard.querySelector(".game-art img");
+                const game = {
+                    title,
+                    href: getAssetUrl(gameCard.getAttribute("href")),
+                    image: image ? image.currentSrc || image.src : "",
+                    tip: gamePlayerLoadingTips[title] || "Tip: Check the game's instructions and take your time."
+                };
+                startGamePlayerLoading(game, true);
+            };
+
+            document.querySelectorAll(".game-card[href]").forEach((gameCard) => {
+                gameCard.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    openGamePlayer(gameCard);
+                });
+            });
+
+            gamePlayerFrame.addEventListener("load", () => {
+                if (!activeGame) return;
+                const remainingDuration = Math.max(
+                    0,
+                    gamePlayerLoadingMinimumDurationMs - (performance.now() - gamePlayerLoadingStartedAt)
+                );
+                gamePlayerLoadingTimeout = window.setTimeout(() => {
+                    gamePlayerLoadingTimeout = null;
+                    if (!activeGame) return;
+                    gamePlayerLoading.classList.add("is-fading-out");
+                    gamePlayerLoadingFadeTimeout = window.setTimeout(() => {
+                        gamePlayerLoadingFadeTimeout = null;
+                        if (!activeGame) return;
+                        gamePlayerLoading.hidden = true;
+                        gamePlayerLoading.classList.remove("is-fading-out");
+                        gamePlayerStatus.textContent = `Now playing ${activeGame.title}.`;
+                        gamePlayerFrame.focus();
+                    }, gamePlayerLoadingFadeDurationMs);
+                }, remainingDuration);
+            });
+
+            gamePlayerClose.addEventListener("click", () => gamePlayerDialog.close());
+            gamePlayerReload.addEventListener("click", () => {
+                if (!activeGame) return;
+                startGamePlayerLoading(activeGame, false);
+            });
+
+            gamePlayerDialog.addEventListener("click", (event) => {
+                if (event.target === gamePlayerDialog) gamePlayerDialog.close();
+            });
+
+            gamePlayerDialog.addEventListener("close", () => {
+                clearGamePlayerLoadingTimers();
+                activeGame = null;
+                gamePlayerLoading.hidden = true;
+                gamePlayerLoading.classList.remove("is-fading-out");
+                gamePlayerStatus.textContent = "";
+                gamePlayerFrame.src = "about:blank";
+            });
+
+            gamePlayerFullscreen.addEventListener("click", () => {
+                if (!activeGame) return;
+                const fullscreenWindow = window.open("about:blank", "_blank");
+                if (!fullscreenWindow) {
+                    gamePlayerStatus.textContent = "Your browser blocked the new tab. Allow pop-ups to play fullscreen.";
+                    return;
+                }
+
+                fullscreenWindow.opener = null;
+                fullscreenWindow.document.title = `${activeGame.title} - Fullscreen`;
+                fullscreenWindow.document.documentElement.style.cssText = "width:100%;height:100%;";
+                fullscreenWindow.document.body.style.cssText = "width:100%;height:100%;margin:0;overflow:hidden;background:#000;";
+                const fullscreenFrame = fullscreenWindow.document.createElement("iframe");
+                fullscreenFrame.title = activeGame.title;
+                fullscreenFrame.src = activeGame.href;
+                fullscreenFrame.allow = "autoplay; fullscreen; gamepad";
+                fullscreenFrame.allowFullscreen = true;
+                fullscreenFrame.style.cssText = "display:block;width:100%;height:100%;border:0;";
+                fullscreenWindow.document.body.append(fullscreenFrame);
+                gamePlayerDialog.close();
+            });
+        </script>
+    </body>
+</html>
