@@ -1,3 +1,4 @@
+import base64
 import json
 import re
 import sys
@@ -65,7 +66,18 @@ def main():
 
         if image:
             parsed_image = urlparse(image)
-            if parsed_image.scheme:
+            if parsed_image.scheme == "data":
+                embedded_png = re.fullmatch(r"data:image/png;base64,([A-Za-z0-9+/]*={0,2})", image)
+                if not embedded_png:
+                    errors.append(f"{name}: invalid embedded PNG data URL")
+                else:
+                    try:
+                        image_bytes = base64.b64decode(embedded_png.group(1), validate=True)
+                        if not image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+                            errors.append(f"{name}: embedded image is not a PNG")
+                    except ValueError:
+                        errors.append(f"{name}: invalid embedded PNG data")
+            elif parsed_image.scheme:
                 if parsed_image.scheme not in {"http", "https"} or not parsed_image.netloc:
                     errors.append(f"{name}: invalid image URL: {image}")
                 else:
